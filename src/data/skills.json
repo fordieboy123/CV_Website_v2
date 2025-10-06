@@ -1,0 +1,23 @@
+{
+  "governance": [
+    "Risk Assessment & Management",
+    "Regulatory Compliance (GDPR, SOX, ISO 27001)",
+    "Data Governance & Quality",
+    "Policy Development",
+    "Audit & Assurance"
+  ],
+  "transferableToAI": [
+    "Ethical Framework Design",
+    "Bias Detection & Mitigation Principles",
+    "Model Risk Management",
+    "Transparency & Explainability Standards",
+    "Third-Party Risk Assessment"
+  ],
+  "technical": [
+    "Python (Learning)",
+    "Data Analysis Tools",
+    "Process Automation",
+    "Risk Management Systems",
+    "Documentation & Reporting"
+  ]
+}

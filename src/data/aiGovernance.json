@@ -1,0 +1,22 @@
+{
+  "motivation": "The rapid advancement of AI technologies presents both unprecedented opportunities and significant risks. My goal is to bridge my governance and compliance expertise with emerging AI systems to ensure they are developed and deployed responsibly. AI governance is not just about regulation—it's about building trust, ensuring fairness, and managing the complex risks that come with autonomous systems.",
+  "whyThisTransition": [
+    "AI systems require robust governance frameworks similar to traditional risk management",
+    "My experience in data quality directly applies to training data governance and bias detection",
+    "Compliance expertise translates naturally to AI regulatory requirements (EU AI Act, etc.)",
+    "Risk assessment skills are critical for identifying AI-specific risks like model drift and adversarial attacks"
+  ],
+  "skillMapping": {
+    "dataGovernance": "Ensures AI training data is accurate, representative, and ethically sourced",
+    "riskManagement": "Identifies and mitigates AI-specific risks including bias, fairness, and safety concerns",
+    "compliance": "Ensures AI systems meet regulatory requirements and ethical standards",
+    "auditExperience": "Enables effective AI model auditing, testing, and validation processes",
+    "policyDevelopment": "Creates clear AI usage policies, ethical guidelines, and accountability frameworks"
+  },
+  "futureGoals": [
+    "Become a certified AI governance specialist",
+    "Lead responsible AI initiatives in organizations",
+    "Contribute to AI ethics and governance frameworks",
+    "Help organizations navigate AI regulatory landscape"
+  ]
+}

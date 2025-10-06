@@ -1,0 +1,18 @@
+[
+  {
+    "degree": "Master of Science",
+    "field": "Risk Management",
+    "institution": "University Name",
+    "graduationYear": "2015",
+    "honors": "Merit",
+    "notableResults": "Dissertation on Enterprise Risk Frameworks scored 78%"
+  },
+  {
+    "degree": "Bachelor of Science",
+    "field": "Business Administration",
+    "institution": "University Name",
+    "graduationYear": "2013",
+    "honors": "First Class Honours",
+    "notableResults": "Graduated top 10% of cohort"
+  }
+]

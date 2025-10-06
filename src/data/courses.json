@@ -1,0 +1,15 @@
+[
+  {
+    "name": "AI & Machine Learning Fundamentals",
+    "platform": "Udemy",
+    "status": "In Progress",
+    "description": "Comprehensive course covering Python basics, machine learning concepts, and practical AI applications. Focus on building technical foundation for AI governance work.",
+    "keyLearnings": [
+      "Python programming fundamentals",
+      "Machine learning algorithms and concepts",
+      "Data preprocessing and analysis",
+      "Model training and evaluation basics"
+    ],
+    "startDate": "2024"
+  }
+]

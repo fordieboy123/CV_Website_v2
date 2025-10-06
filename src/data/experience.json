@@ -1,0 +1,37 @@
+[
+  {
+    "role": "Senior Governance Specialist",
+    "organization": "Your Company Name",
+    "startDate": "Jan 2020",
+    "endDate": "Present",
+    "highlights": [
+      "Reduced data quality defects by 46% through systematic governance improvements",
+      "Cut manual workload by ~50% via automation and process optimization",
+      "Developed risk assessment frameworks for emerging technologies",
+      "Led cross-functional teams to ensure regulatory compliance"
+    ]
+  },
+  {
+    "role": "Risk & Compliance Analyst",
+    "organization": "Previous Company",
+    "startDate": "Mar 2018",
+    "endDate": "Dec 2019",
+    "highlights": [
+      "Managed compliance programs across multiple jurisdictions",
+      "Conducted risk assessments for business-critical processes",
+      "Implemented monitoring and reporting systems",
+      "Collaborated with stakeholders on policy development"
+    ]
+  },
+  {
+    "role": "Junior Compliance Officer",
+    "organization": "Earlier Company",
+    "startDate": "Jun 2015",
+    "endDate": "Feb 2018",
+    "highlights": [
+      "Supported regulatory reporting and audit preparation",
+      "Developed documentation and training materials",
+      "Assisted with data quality initiatives"
+    ]
+  }
+]
