@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import profilePhoto from '../assets/profile-photo.png'
 
 function ExpandableSection({
   id,
@@ -22,7 +23,7 @@ function ExpandableSection({
 
         {isOpen && (
           <div className="expanded-content">
-            <h3>{expandedTitle}</h3>
+            {expandedTitle && <h3>{expandedTitle}</h3>}
             <p>{expandedText}</p>
           </div>
         )}
@@ -38,12 +39,282 @@ function ExpandableSection({
   )
 }
 
+function ExperienceSection() {
+  const [isOpen, setIsOpen] = useState(false)
+
+  return (
+    <section id="experience" className="cv-section experience-section">
+      <div className="section-heading">
+        <h2>Experience</h2>
+      </div>
+
+      <div>
+        {!isOpen && (
+          <p className="section-summary">
+            My experience spans regulatory reporting governance, MiFID and SFTR
+            oversight, vendor engagement, reporting controls, issue management,
+            and delivery of regulatory change.
+          </p>
+        )}
+
+        {isOpen && (
+          <div className="experience-list">
+            <article className="experience-item">
+              <div className="experience-header">
+                <div>
+                  <h3>Governance & Oversight Lead — MiFID & SFTR</h3>
+                  <p className="experience-company">
+                    Asset Management Regulatory Reporting
+                  </p>
+                </div>
+
+                <p className="experience-meta">
+                  October 2025 – Present
+                </p>
+              </div>
+
+              <ul>
+                <li>
+                  Lead governance and oversight activity across MiFID and SFTR,
+                  running control processes and speaking in governance forums on
+                  high-priority issues.
+                </li>
+                <li>
+                  Manage vendor engagement with ARMs and RegTech providers,
+                  including Kaizen and DTCC.
+                </li>
+                <li>
+                  Run a MiFID rewrite project involving migration to AWS cloud
+                  and prepare for the upcoming MiFID III rewrite.
+                </li>
+                <li>
+                  Work on AI initiatives, including testing tooling that
+                  automates regulatory analysis.
+                </li>
+                <li>
+                  Lead work to migrate regulatory data dictionaries onto
+                  Confluence to support future AI integration.
+                </li>
+                <li>
+                  Resolved the largest cause of MiFID transaction reporting
+                  rejections relating to invalid TVTIC submission.
+                </li>
+                <li>
+                  Support major fixes across post-trade transparency reporting
+                  and complex buyer/seller logic issues.
+                </li>
+              </ul>
+            </article>
+
+            <article className="experience-item">
+              <div className="experience-header">
+                <div>
+                  <h3>Regulatory Reporting Project Manager</h3>
+                  <p className="experience-company">
+                    CIB Regulatory Reporting
+                  </p>
+                </div>
+
+                <p className="experience-meta">
+                  September 2020 - October 2025
+                </p>
+              </div>
+
+              <ul>
+                <li>
+                  Worked across MiFID-related regulatory reporting, including
+                  RTS 22, RTS 23, Systematic Internaliser assessments, and
+                  BaFin query responses.
+                </li>
+                <li>
+                  Reviewed large volumes of regulatory reporting defects,
+                  including around 500 defects, supporting prioritisation and
+                  issue resolution.
+                </li>
+                <li>
+                  Migrated defect tracking onto a systematic firmwide tool for
+                  the CIB business.
+                </li>
+                <li>
+                  Built dashboards for governance and control processes to
+                  speed up analysis and improve review timeliness.
+                </li>
+                <li>
+                  Produced management information for reporting oversight and
+                  supported control, governance, and process improvement
+                  activity.
+                </li>
+              </ul>
+            </article>
+          </div>
+        )}
+
+        <button
+          className="read-more-button"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? 'Show less' : 'Read more'}
+        </button>
+      </div>
+    </section>
+  )
+}
+
+function ProjectsSection() {
+  const projects = [
+    {
+      title: "MiFID Rewrite Project",
+      tag: "Regulatory transformation",
+      summary:
+        "Running a MiFID rewrite project involving migration to AWS cloud and preparing for the upcoming MiFID III rewrite.",
+      details: [
+        "Supporting delivery of a major MiFID rewrite project within Asset Management Regulatory Reporting.",
+        "Working across regulatory reporting requirements, control processes, issue management, and technology change.",
+        "Preparing for the MiFID III rewrite expected to go live next year.",
+      ],
+    },
+    {
+      title: "AI-Ready Regulatory Data Dictionaries",
+      tag: "AI enablement",
+      summary:
+        "Leading work to migrate regulatory data dictionaries onto Confluence to support future AI integration.",
+      details: [
+        "Helping structure regulatory knowledge so it can be used more effectively by future AI-enabled tools.",
+        "Working at the intersection of regulatory interpretation, data structure, governance, and workflow improvement.",
+        "Supporting the team’s preparation for practical and controlled AI adoption.",
+      ],
+    },
+    {
+      title: "Regulatory Analysis Automation",
+      tag: "AI tooling",
+      summary:
+        "Testing AI tooling that automates regulatory analysis and supports more efficient interpretation of regulatory change.",
+      details: [
+        "Exploring how AI can help regulatory teams analyse obligations and improve productivity.",
+        "Focused on safe, practical adoption where governance and control remain central.",
+        "Building understanding of how AI tools can be applied in financial services workflows.",
+      ],
+    },
+    {
+      title: "MiFID Rejection & Data Quality Fixes",
+      tag: "Issue resolution",
+      summary:
+        "Resolved the largest cause of MiFID transaction reporting rejections relating to invalid TVTIC submission.",
+      details: [
+        "Identified and resolved a high-impact rejection driver in MiFID transaction reporting.",
+        "Contributed to major fixes across post-trade transparency reporting.",
+        "Supported progress on complex buyer/seller logic issues within the business.",
+      ],
+    },
+    {
+      title: "CIB Defect Tracking Migration",
+      tag: "Process improvement",
+      summary:
+        "Migrated regulatory defect tracking onto a systematic firmwide tool and built governance dashboards.",
+      details: [
+        "Improved visibility, ownership, and tracking of regulatory reporting defects.",
+        "Built dashboards for governance and control processes to speed up analysis and improve review timeliness.",
+        "Supported prioritisation and resolution across large volumes of reporting issues.",
+      ],
+    },
+    {
+      title: "Interactive CV Website & AI Chatbot",
+      tag: "Personal build",
+      summary:
+        "Building this interactive CV website using React, Vite, Netlify, serverless functions, and Gemini API.",
+      details: [
+        "Designed the site as an interactive CV rather than a static online resume.",
+        "Built a Gemini-powered CV chatbot that answers questions about experience, skills, projects, and career direction.",
+        "Planning a role-fit analyser where employers can paste job descriptions and receive tailored insight.",
+      ],
+    },
+  ]
+
+  const [currentProject, setCurrentProject] = useState(0)
+
+  function goToPreviousProject() {
+    setCurrentProject((current) =>
+      current === 0 ? projects.length - 1 : current - 1
+    )
+  }
+
+  function goToNextProject() {
+    setCurrentProject((current) =>
+      current === projects.length - 1 ? 0 : current + 1
+    )
+  }
+
+  return (
+    <section id="projects" className="cv-section projects-section">
+      <div className="section-heading">
+        <h2>Projects</h2>
+      </div>
+
+      <div className="projects-content">
+        <div className="project-carousel">
+          <div className="project-viewport">
+            <div
+              className="project-track"
+              style={{ transform: `translateX(-${currentProject * 100}%)` }}
+            >
+              {projects.map((project, index) => (
+                <article className="project-slide" key={project.title}>
+                  <div className="project-card">
+                    <div className="project-card-top">
+                      <span className="project-tag">{project.tag}</span>
+                      <span className="project-count">
+                        {index + 1} / {projects.length}
+                      </span>
+                    </div>
+
+                    <h3>{project.title}</h3>
+
+                    <p className="project-summary">{project.summary}</p>
+
+                    <ul className="project-details">
+                      {project.details.map((detail, detailIndex) => (
+                        <li key={detailIndex}>{detail}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="project-controls">
+            <button type="button" onClick={goToPreviousProject}>
+              Previous
+            </button>
+
+            <div className="project-dots">
+              {projects.map((project, index) => (
+                <button
+                  key={project.title}
+                  type="button"
+                  className={index === currentProject ? "active" : ""}
+                  onClick={() => setCurrentProject(index)}
+                  aria-label={`View project ${index + 1}`}
+                />
+              ))}
+            </div>
+
+            <button type="button" onClick={goToNextProject}>
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Home() {
   const [chatInput, setChatInput] = useState("")
   const [chatMessages, setChatMessages] = useState([
     {
       role: "assistant",
-      content: "Hi, I’m Charlie’s CV assistant. Ask me about his experience, projects, skills, or career direction.",
+      content: "Hi, I’m Charlie’s CV assistant. Ask me about his experience, projects, skills, career direction, and suitability for technology-focused project or product roles.",
     },
   ])
   const [isLoading, setIsLoading] = useState(false)
@@ -98,25 +369,34 @@ function Home() {
   return (
     <>
       <section id="top" className="page-section hero-section">
-        <h1>Charlie Ford</h1>
+        <div className="hero-text">
+          <h1>Charlie Ford</h1>
 
-        <h2>
-          Project manager working across regulatory reporting, data, controls,
-          and technology-focused change.
-        </h2>
+          <h2>
+            Project manager working across regulatory reporting, data, controls,
+            and technology-focused change.
+          </h2>
 
-        <p className="intro-text">
-          I am building a career at the intersection of financial services,
-          technology, product delivery, and operational improvement. This site
-          gives a concise overview of my experience, projects, skills, and
-          direction — with an interactive CV chatbot to help explore my profile.
-        </p>
+          <p className="intro-text">
+            I am building a career at the intersection of financial services,
+            technology, product delivery, and operational improvement. This site
+            gives a concise overview of my experience, projects, skills, and
+            direction — with an interactive CV chatbot to help explore my profile.
+          </p>
 
-        <div className="hero-actions">
-          <a href="#chatbot" className="primary-button">
-            Ask my CV chatbot
-          </a>
+          <div className="hero-actions">
+            <a href="#chatbot" className="primary-button">
+              Ask my CV chatbot
+            </a>
+          </div>
+        </div>
 
+        <div className="hero-image-wrapper">
+          <img
+            src={profilePhoto}
+            alt="Charlie Ford professional profile"
+            className="hero-profile-image"
+          />
         </div>
       </section>
 
@@ -126,12 +406,7 @@ function Home() {
         </div>
 
         <div>
-          <p className="section-summary">
-            Ask my CV assistant about my experience, projects, skills, career
-            direction, and suitability for technology-focused project or product
-            roles.
-          </p>
-
+          
           <div className="chatbot-box">
             <div className="chat-messages">
               {chatMessages.map((message, index) => (
@@ -152,7 +427,7 @@ function Home() {
                 type="text"
                 value={chatInput}
                 onChange={(event) => setChatInput(event.target.value)}
-                placeholder="Ask about Charlie’s experience, projects, or skills..."
+                placeholder="Type here..."
               />
 
               <button type="submit" disabled={isLoading}>
@@ -166,69 +441,95 @@ function Home() {
       <ExpandableSection
         id="about"
         title="About me"
-        summary="I am a financial services professional with experience in regulatory reporting, project management, stakeholder engagement, and process improvement."
-        expandedText="My career so far has focused on working within complex financial services environments where accuracy, controls, and delivery discipline matter. I have developed experience across regulatory reporting, issue management, stakeholder coordination, and operational change, while increasingly building my interest in technology, data, AI, and product-focused delivery. I am particularly motivated by work that improves how teams operate, simplifies complex processes, and uses technology to solve practical business problems."
+        summary="I work in regulatory reporting governance and oversight, with experience across MiFID, SFTR, controls, vendor engagement, and technology-enabled change."
+        expandedTitle="Career profile"
+        expandedText="I currently work in Asset Management Regulatory Reporting, leading governance and oversight activity across MiFID and SFTR. My role combines regulatory knowledge, control processes, stakeholder management, vendor engagement, issue resolution, and technology-focused delivery. I am increasingly focused on the intersection of financial services, AI adoption, data structure, workflow improvement, and product-style delivery. My long-term direction is to work closer to strategic tools for AI adoption, particularly in large financial institutions where governance, controls, regulatory understanding, and practical implementation all matter."
       />
 
-      <ExpandableSection
-        id="experience"
-        title="Experience"
-        summary="My experience includes regulatory reporting delivery, control-focused change, stakeholder management, and project coordination within a global banking environment."
-        expandedText="I have worked across regulatory reporting and project management responsibilities, including MiFID-related reporting, systematic internaliser assessments, regulatory query responses, defect management, management information production, and process improvement initiatives. This has involved coordinating across teams, understanding regulatory requirements, managing competing priorities, and helping turn complex issues into structured delivery plans. I have also built tools and tracking approaches to improve visibility, ownership, and execution across regulatory reporting workstreams."
-      />
+      <ExperienceSection />
 
-      <ExpandableSection
-        id="projects"
-        title="Projects"
-        summary="My projects include regulatory delivery improvements, process tracking tools, technical learning, and early-stage work on AI-enabled career and productivity tools."
-        expandedText="My project work has included designing a sprint item tracker for regulatory defect management, supporting responses to regulatory queries, reviewing large volumes of reporting defects, and producing management information for reporting oversight. Outside of my core role, I am developing a CV website, exploring AI chatbot integration, and building technical skills across data, automation, and product development. These projects reflect my broader aim to combine financial services experience with technology-driven problem solving."
-      />
+      <ProjectsSection />
 
       <section id="skills" className="cv-section">
         <div className="section-heading">
-          <h2>Skills</h2>
+            <h2>Skills</h2>
         </div>
 
         <div>
-          <p className="section-summary">
-            I bring a mix of project delivery, regulatory knowledge, stakeholder
-            management, analytical thinking, and growing technical capability.
-          </p>
-
-          <div className="skills-grid">
+            <div className="skills-grid">
             <div className="skill-card">
-              <h3>Delivery</h3>
-              <p>
-                Project coordination, prioritisation, issue tracking, process
-                improvement.
-              </p>
+                <div className="skill-card-header">
+                <div className="skill-icon">📊</div>
+                <h3>Regulatory reporting</h3>
+                </div>
+                <p>
+                MiFID RTS 22, RTS 1 & 2, SFTR, Swiss transaction reporting,
+                post-trade transparency, transaction reporting, and governance
+                oversight.
+                </p>
             </div>
 
             <div className="skill-card">
-              <h3>Financial services</h3>
-              <p>
-                Regulatory reporting, controls, governance, MiFID-related
-                processes.
-              </p>
+                <div className="skill-card-header">
+                <div className="skill-icon">🛡️</div>
+                <h3>Governance & controls</h3>
+                </div>
+                <p>
+                Control processes, issue escalation, governance forums, reporting
+                oversight, defect management, and regulatory data quality improvement.
+                </p>
             </div>
 
             <div className="skill-card">
-              <h3>Technology</h3>
-              <p>
-                React, Git, GitHub, data tools, automation, AI-enabled workflows.
-              </p>
+                <div className="skill-card-header">
+                <div className="skill-icon">🤝</div>
+                <h3>Delivery & stakeholders</h3>
+                </div>
+                <p>
+                Project tracking, structured problem solving, vendor engagement,
+                cross-functional coordination, and communication across business,
+                technology, operations, and control teams.
+                </p>
             </div>
 
             <div className="skill-card">
-              <h3>People</h3>
-              <p>
-                Stakeholder management, communication, collaboration, structured
-                problem solving.
-              </p>
+                <div className="skill-card-header">
+                <div className="skill-icon">💻</div>
+                <h3>Technology & data</h3>
+                </div>
+                <p>
+                Highly proficient in Excel, Tableau, Alteryx, and Jira, with personal
+                experience in SQL, Python, and R. Currently building with React, Vite,
+                Netlify, serverless functions, GitHub, and Gemini API.
+                </p>
             </div>
-          </div>
+
+            <div className="skill-card">
+                <div className="skill-card-header">
+                <div className="skill-icon">✨</div>
+                <h3>AI adoption</h3>
+                </div>
+                <p>
+                Testing AI-enabled regulatory analysis tools, using Copilot-style tools
+                to improve productivity, and supporting regulatory data dictionary
+                migration to enable future AI integration.
+                </p>
+            </div>
+
+            <div className="skill-card">
+                <div className="skill-card-header">
+                <div className="skill-icon">⚡</div>
+                <h3>Working style</h3>
+                </div>
+                <p>
+                Clear communication, fast learning, proactive problem solving,
+                stakeholder management, and the ability to connect business problems
+                with practical technology-enabled solutions.
+                </p>
+            </div>
+            </div>
         </div>
-      </section>
+        </section>
 
       <section id="contact" className="cv-section">
         <div className="section-heading">
@@ -236,16 +537,17 @@ function Home() {
         </div>
 
         <div>
-          <p className="section-summary">
-            I am open to conversations about project management, product roles,
-            technology-focused change, data, AI, and financial services
-            opportunities.
-          </p>
-
           <p>
             Email:{' '}
             <a href="mailto:ford.charlie10@gmail.com">
               ford.charlie10@gmail.com
+            </a>
+          </p>
+          
+          <p>
+            Phone:{' '}
+            <a href="tel:+447957208014">
+              +44 7957 208014
             </a>
           </p>
         </div>
